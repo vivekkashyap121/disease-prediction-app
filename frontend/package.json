@@ -1,0 +1,38 @@
+{
+  "name": "disease-prediction",
+  "version": "1.0.0",
+  "description": "AI Disease Prediction System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-mac": "electron-builder --mac dmg"
+  },
+  "build": {
+    "appId": "com.diseaseprediction.app",
+    "productName": "Disease Predictor",
+    "mac": {
+      "category": "public.app-category.medical",
+      "target": "dmg"
+    },
+    "extraResources": [
+      {
+        "from": "../backend",
+        "to": "backend",
+        "filter": [
+          "app.py",
+          "symptoms_list.py",
+          "model.pkl"
+        ]
+      },
+      {
+        "from": "/Users/vivekkashyap/venv",
+        "to": "venv",
+        "filter": ["**/*"]
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}

@@ -1,0 +1,30 @@
+# Node
+node_modules/
+frontend/node_modules/
+
+# Build files
+dist/
+build/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# ML files
+*.pkl
+*.h5
+*.pt
+*.csv
+
+# Env
+.env
+# Electron / build outputs
+frontend/dist/
+backend/dist/
+backend/build/
+
+# Large ML files
+*.dmg
+*.pkg
+*.app

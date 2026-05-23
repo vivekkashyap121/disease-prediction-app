@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediPredict AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div class="app">
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <span class="heartbeat"></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">MediPredict</span>
+        <span class="logo-badge">AI</span>
+      </div>
+    </div>
+    <p class="tagline">Symptom-based disease probability engine</p>
+    <div class="header-stats">
+      <div class="hstat"><span class="hstat-n">132</span><span class="hstat-l">Symptoms</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-n">41</span><span class="hstat-l">Diseases</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><span class="hstat-n">RF</span><span class="hstat-l">Algorithm</span></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- LEFT PANEL -->
+    <section class="symptom-panel">
+      <div class="panel-top">
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Search symptoms..." autocomplete="off"/>
+          <span class="search-count" id="searchCount"></span>
+        </div>
+        <div id="categoryBar"></div>
+      </div>
+      <div class="symptom-grid" id="symptomGrid"></div>
+      <div class="bottom-bar">
+        <div class="sel-info">
+          <div class="sel-dots" id="selDots"></div>
+          <span id="selectedCount">0 selected</span>
+        </div>
+        <div class="actions">
+          <button id="clearBtn" class="btn-ghost">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            Clear
+          </button>
+          <button id="predictBtn" class="btn-analyze">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            Analyze
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <section class="results-panel" id="resultsPanel">
+      <div class="results-empty">
+        <div class="empty-visual">
+          <div class="empty-ring r1"></div>
+          <div class="empty-ring r2"></div>
+          <div class="empty-ring r3"></div>
+          <svg class="empty-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+        </div>
+        <p class="empty-title">No Analysis Yet</p>
+        <p class="empty-sub">Select 2+ symptoms and click <strong>Analyze</strong></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
